@@ -362,9 +362,9 @@ def cmd_compare(args: argparse.Namespace) -> None:
     cmp = core.compare_strategies(
         params,
         GAMMA,
-        bellman_backup,
-        epsilon_greedy,
-        q_update,
+        backup=bellman_backup,
+        choose_action=epsilon_greedy,
+        update=q_update,
         q_steps=days,
         seeds=seeds,
     )

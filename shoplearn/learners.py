@@ -25,7 +25,7 @@ def epsilon_greedy(
     legal = np.flatnonzero(mask[state])
     if rng.random() < epsilon:
         return int(rng.choice(legal))
-    return int(np.argmax(q[state]))
+    return int(legal[np.argmax(q[state, legal])])
 
 
 def q_update(
