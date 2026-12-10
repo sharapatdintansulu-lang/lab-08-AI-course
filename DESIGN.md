@@ -5,15 +5,15 @@
 | Information | Saved in the checkpoint, or recomputed? | Why |
 |---|---|---|
 | Q-table (`q_hex`) | Saved in checkpoint | Represents all learned action-value estimates across training steps; cannot be reconstructed without re-running training. |
-| State-action visit counts (`visits_hex`) | Saved in checkpoint | Required to continue the exact decaying learning-rate schedule $\alpha / (1 + N(s,a)/\text{half\_life})$ on `--resume`. |
+| State-action visit counts (`visits_hex`) | Saved in checkpoint | Required to continue the exact decaying learning-rate schedule `alpha / (1 + N(s, a) / half_life)` on `--resume`. |
 | Current MDP state (`state`) & `env_state` | Saved in checkpoint | Preserves the exact inventory level and internal NumPy RNG bit-generator state of `InventoryEnv` so future demand transitions match an uninterrupted run. |
 | Agent exploration RNG (`agent_rng_state`) | Saved in checkpoint | Preserves the exact `PCG64` bit-generator state for `epsilon_greedy` action selection. |
 | Hyperparameters (`fee`, `seed`, `alpha`, `half_life`, `epsilon`, `days_trained`) | Saved in checkpoint | Identifies the experiment configuration, validates compatibility on `--resume`, and tracks cumulative training days. |
-| Legal action mask (`legal_mask`) | Recomputed | Deterministic boolean matrix derived directly from `ShopParams(order_fixed_cost=fee)` in $O(|S||A|)$ time. |
+| Legal action mask (`legal_mask`) | Recomputed | Deterministic boolean matrix derived directly from `ShopParams(order_fixed_cost=fee)` in `O(|S| * |A|)` time. |
 | Greedy policy, exact policy score, Value Iteration optimum, regret, and `q_sha256` | Recomputed during `evaluate` | Fast exact dynamic programming calculations (~1 ms) from `ShopParams` and `q`; storing them would duplicate derived outputs. |
 
 **Why not replay from `(fee, seed, days)` instead of saving state?**
-Replaying from scratch turns every incremental `--resume` step into $O(\text{total\_days})$ work instead of $O(\text{new\_days})$ work—if a user resumes 100 times in 1,000-day increments, replay performs $50\times$ redundant simulation steps. Replay also silently breaks if the Python/NumPy RNG stream implementation changes across library versions or if `evaluate` is run on a machine where only the checkpoint artifact is shipped.
+Replaying from scratch turns every incremental `--resume` step into `O(total_days)` work instead of `O(new_days)` work—if a user resumes 100 times in 1,000-day increments, replay performs `50x` redundant simulation steps. Replay also silently breaks if the Python/NumPy RNG stream implementation changes across library versions or if `evaluate` is run on a machine where only the checkpoint artifact is shipped.
 
 ## 2. Tools and storage
 
