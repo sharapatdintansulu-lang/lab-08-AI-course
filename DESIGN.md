@@ -1,6 +1,6 @@
 # Design notes
 
-## 1. What the program remembers, and what it recomputes
+## 1. What the program remembers and what it recomputes
 
 | Information | Saved in the checkpoint, or recomputed? | Why |
 |---|---|---|
@@ -13,7 +13,7 @@
 | Greedy policy, exact policy score, Value Iteration optimum, regret, and `q_sha256` | Recomputed during `evaluate` | Fast exact dynamic programming calculations (~1 ms) from `ShopParams` and `q`; storing them would duplicate derived outputs. |
 
 **Why not replay from `(fee, seed, days)` instead of saving state?**
-Replaying from scratch turns every incremental `--resume` step into `O(total_days)` work instead of `O(new_days)` work—if a user resumes 100 times in 1,000-day increments, replay performs `50x` redundant simulation steps. Replay also silently breaks if the Python/NumPy RNG stream implementation changes across library versions or if `evaluate` is run on a machine where only the checkpoint artifact is shipped.
+Replaying from scratch turns every incremental `--resume` step into `O(total_days)` work instead of `O(new_days)` work-if a user resumes 100 times in 1,000-day increments, replay performs `50x` redundant simulation steps. Replay also silently breaks if the Python/NumPy RNG stream implementation changes across library versions or if `evaluate` is run on a machine where only the checkpoint artifact is shipped.
 
 ## 2. Tools and storage
 
